@@ -635,7 +635,7 @@
       line-height: 1.65;
     }
 
-    /* Portfolio Showcase: Reel First + 3 Mockup Images */
+    /* Portfolio Showcase: Reel First + 3 Hand-Designed Images */
     .portfolio-showcase {
       display: flex;
       flex-direction: column;
@@ -698,6 +698,25 @@
       font-size: 0.96rem;
       color: rgba(250, 248, 245, 0.84);
       line-height: 1.75;
+    }
+
+    .images-subhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--cream-soft);
+      border: 1px solid var(--border-hairline);
+      border-inline-start: 4px solid var(--gold-accent);
+      margin-bottom: 18px;
+    }
+
+    .images-subhead-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-deep);
     }
 
     .portfolio-grid {
@@ -1175,7 +1194,12 @@
 
         <div id="portfolioShowcase" class="portfolio-showcase reveal">
           <div id="reelContainer"></div>
-          <div id="portfolioGrid" class="portfolio-grid"></div>
+          <div id="handcraftedSection">
+            <div class="images-subhead">
+              <h3 class="images-subhead-title" data-i18n="handcraftedTitle">بعض الصور المصممة يدوياً</h3>
+            </div>
+            <div id="portfolioGrid" class="portfolio-grid"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1243,18 +1267,18 @@
     const PORTFOLIO_IMAGES = [
       {
         imageUrl: "./mug.jpg",
-        ar: { category: "تصميم منتجات وموك أب", title: "كوب السنجاب المجسم" },
-        en: { category: "Product & Mockup Design", title: "Sculpted Squirrel Mug" }
+        ar: { category: "تصميم منتجات وموك أب", title: "بريق شاي" },
+        en: { category: "Product & Mockup Design", title: "Tea Kettle" }
       },
       {
         imageUrl: "./kettle.jpg",
-        ar: { category: "تصميم منتجات وموك أب", title: "بريق شاي زجاجي" },
-        en: { category: "Product & Mockup Design", title: "Glass Tea Kettle" }
+        ar: { category: "تصميم منتجات وموك أب", title: "ركوة قهوة" },
+        en: { category: "Product & Mockup Design", title: "Coffee Pot" }
       },
       {
         imageUrl: "./pot.jpg",
-        ar: { category: "تصميم منتجات وموك أب", title: "ركوة قهوة زجاجية" },
-        en: { category: "Product & Mockup Design", title: "Glass Coffee Pot" }
+        ar: { category: "تصميم منتجات وموك أب", title: "طقم كاسات شاي ملكي" },
+        en: { category: "Product & Mockup Design", title: "Royal Tea Cups Set" }
       }
     ];
 
@@ -1302,6 +1326,7 @@
 
         portfolioKicker: "معرض الأعمال",
         portfolioTitle: "مختارات من المشاريع",
+        handcraftedTitle: "بعض الصور المصممة يدوياً",
 
         contactKicker: "قنوات التواصل",
         contactTitle: "تواصل معي مباشرة",
@@ -1362,6 +1387,7 @@
 
         portfolioKicker: "Portfolio",
         portfolioTitle: "Selected Works",
+        handcraftedTitle: "Hand-Designed Images",
 
         contactKicker: "Connect",
         contactTitle: "Social & Direct Contact",
