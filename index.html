@@ -748,24 +748,6 @@
       background-color: var(--cream-soft);
     }
 
-    .project-body {
-      padding: 16px 18px 20px;
-    }
-
-    .project-cat {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--gold-accent);
-      margin-bottom: 4px;
-    }
-
-    .project-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--green-deep);
-    }
-
     .social-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -1267,18 +1249,18 @@
     const PORTFOLIO_IMAGES = [
       {
         imageUrl: "./mug.jpg",
-        ar: { category: "تصميم منتجات وموك أب", title: "بريق شاي" },
-        en: { category: "Product & Mockup Design", title: "Tea Kettle" }
+        ar: { title: "بريق شاي" },
+        en: { title: "Tea Kettle" }
       },
       {
         imageUrl: "./kettle.jpg",
-        ar: { category: "تصميم منتجات وموك أب", title: "ركوة قهوة" },
-        en: { category: "Product & Mockup Design", title: "Coffee Pot" }
+        ar: { title: "ركوة قهوة" },
+        en: { title: "Coffee Pot" }
       },
       {
         imageUrl: "./pot.jpg",
-        ar: { category: "تصميم منتجات وموك أب", title: "طقم كاسات شاي ملكي" },
-        en: { category: "Product & Mockup Design", title: "Royal Tea Cups Set" }
+        ar: { title: "طقم كاسات شاي ملكي" },
+        en: { title: "Royal Tea Cups Set" }
       }
     ];
 
@@ -1447,10 +1429,6 @@
           return `
             <article class="project-card">
               <img class="project-thumb" src="${item.imageUrl}" alt="${info.title}" loading="lazy" />
-              <div class="project-body">
-                <span class="project-cat">${info.category}</span>
-                <h3 class="project-title">${info.title}</h3>
-              </div>
             </article>
           `;
         }).join("");
