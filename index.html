@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>معتصم العثمان | مصمم محتوى مرئي ومحرر فيديو</title>
 
-  <!-- Google Fonts: Tajawal (Arabic) & Plus Jakarta Sans (English) -->
+  <!-- Fallback Google Fonts: Tajawal (Arabic) & Plus Jakarta Sans (English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,6 +14,64 @@
   />
 
   <style>
+    /* Thmanyah Sans — Body & UI */
+    @font-face {
+      font-family: "Thmanyah Sans";
+      src: url("./fonts/thmanyahsans/woff2/thmanyahsans-Light.woff2") format("woff2");
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Thmanyah Sans";
+      src: url("./fonts/thmanyahsans/woff2/thmanyahsans-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Thmanyah Sans";
+      src: url("./fonts/thmanyahsans/woff2/thmanyahsans-Medium.woff2") format("woff2");
+      font-weight: 500 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Thmanyah Sans";
+      src: url("./fonts/thmanyahsans/woff2/thmanyahsans-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Thmanyah Sans";
+      src: url("./fonts/thmanyahsans/woff2/thmanyahsans-Black.woff2") format("woff2");
+      font-weight: 800 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* Thmanyah Serif Display — Major Arabic Headings */
+    @font-face {
+      font-family: "Thmanyah Serif Display";
+      src: url("./fonts/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Regular.woff2") format("woff2");
+      font-weight: 400 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Thmanyah Serif Display";
+      src: url("./fonts/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Bold.woff2") format("woff2");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --green-deep: #0F3D3E;
       --green-forest: #143628;
@@ -40,8 +98,9 @@
       --radius-lg: 22px;
       --radius-pill: 999px;
 
-      --font-ar: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ar: "Thmanyah Sans", "Tajawal", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ar-display: "Thmanyah Serif Display", "Thmanyah Sans", "Tajawal", sans-serif;
+      --font-en: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -64,6 +123,12 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       transition: background-color var(--transition), color var(--transition);
+    }
+
+    html[lang="ar"] .hero-title,
+    html[lang="ar"] .section-title,
+    html[lang="ar"] .reel-title {
+      font-family: var(--font-ar-display);
     }
 
     html[lang="en"] body {
@@ -635,7 +700,6 @@
       line-height: 1.65;
     }
 
-    /* Portfolio Showcase: Reel First + 3 Hand-Designed Images */
     .portfolio-showcase {
       display: flex;
       flex-direction: column;
