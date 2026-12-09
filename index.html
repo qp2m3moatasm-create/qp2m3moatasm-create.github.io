@@ -14,18 +14,10 @@
   />
 
   <style>
-    /* Thmanyah Sans — Body & UI */
+    /* Thmanyah Sans — Body & UI (Uploaded .ttf files in repo root) */
     @font-face {
       font-family: "Thmanyah Sans";
-      src: url("./fonts/thmanyahsans/woff2/thmanyahsans-Light.woff2") format("woff2");
-      font-weight: 300;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "Thmanyah Sans";
-      src: url("./fonts/thmanyahsans/woff2/thmanyahsans-Regular.woff2") format("woff2");
+      src: url("./thmanyahsans-Regular.ttf") format("truetype");
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -33,41 +25,25 @@
 
     @font-face {
       font-family: "Thmanyah Sans";
-      src: url("./fonts/thmanyahsans/woff2/thmanyahsans-Medium.woff2") format("woff2");
-      font-weight: 500 600;
+      src: url("./thmanyahsans-Medium.ttf") format("truetype");
+      font-weight: 500 700;
       font-style: normal;
       font-display: swap;
     }
 
     @font-face {
       font-family: "Thmanyah Sans";
-      src: url("./fonts/thmanyahsans/woff2/thmanyahsans-Bold.woff2") format("woff2");
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "Thmanyah Sans";
-      src: url("./fonts/thmanyahsans/woff2/thmanyahsans-Black.woff2") format("woff2");
+      src: url("./thmanyahsans-Black.ttf") format("truetype");
       font-weight: 800 900;
       font-style: normal;
       font-display: swap;
     }
 
-    /* Thmanyah Serif Display — Major Arabic Headings */
+    /* Thmanyah Serif Display — Fallback to Thmanyah Sans / Tajawal */
     @font-face {
       font-family: "Thmanyah Serif Display";
-      src: url("./fonts/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Regular.woff2") format("woff2");
-      font-weight: 400 600;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "Thmanyah Serif Display";
-      src: url("./fonts/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Bold.woff2") format("woff2");
-      font-weight: 700 900;
+      src: local("Thmanyah Sans"), url("./thmanyahsans-Black.ttf") format("truetype");
+      font-weight: 400 900;
       font-style: normal;
       font-display: swap;
     }
@@ -1533,8 +1509,8 @@
       document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
       document.title = dict.pageTitle;
 
-      const labelEl = document.getElementById("langToggleLabel");
-      if (labelEl) labelEl.textContent = dict.toggleLabel;
+      const toggleLabel = document.getElementById("langToggleLabel");
+      if (toggleLabel) toggleLabel.textContent = dict.toggleLabel;
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
@@ -1552,34 +1528,4 @@
 
       const langToggle = document.getElementById("langToggle");
       if (langToggle) {
-        langToggle.addEventListener("click", () => {
-          applyLanguage(currentLang === "ar" ? "en" : "ar");
-        });
-      }
-
-      const menuBtn = document.getElementById("menuBtn");
-      const mobileMenu = document.getElementById("mobileMenu");
-      if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener("click", () => {
-          const isOpen = mobileMenu.classList.toggle("open");
-          menuBtn.setAttribute("aria-expanded", String(isOpen));
-        });
-
-        mobileMenu.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => {
-            mobileMenu.classList.remove("open");
-            menuBtn.setAttribute("aria-expanded", "false");
-          });
-        });
-      }
-
-      const header = document.getElementById("siteHeader");
-      if (header) {
-        window.addEventListener("scroll", () => {
-          header.classList.toggle("scrolled", window.scrollY > 12);
-        }, { passive: true });
-      }
-    });
-  </script>
-</body>
-</html>
+        langToggle.addEventList
