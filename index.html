@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>معتصم العثمان | مصمم محتوى مرئي ومحرر فيديو</title>
+  <link rel="icon" type="image/jpeg" href="./logo-full.jpg" />
 
   <!-- Fallback Google Fonts: Tajawal (Arabic) & Plus Jakarta Sans (English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -188,6 +189,15 @@
       border: 1px solid var(--gold-accent);
       box-shadow: 0 4px 12px rgba(15, 61, 62, 0.16);
       flex-shrink: 0;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .nav-links {
@@ -976,7 +986,9 @@
     <div class="container">
       <div class="nav-inner">
         <a href="#top" class="brand">
-          <span class="brand-mark" data-i18n="brandInitials">م ع</span>
+          <span class="brand-mark" aria-hidden="true">
+            <img src="./logo-mark.jpg" alt="شعار معتصم العثمان" />
+          </span>
           <span data-i18n="brandName">معتصم العثمان</span>
         </a>
 
@@ -1517,45 +1529,4 @@
         if (dict[key] !== undefined) {
           el.textContent = dict[key];
         }
-      });
-
-      renderPortfolioSection(currentLang);
-      renderSocialGrid(currentLang);
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      applyLanguage("ar");
-
-      const langToggle = document.getElementById("langToggle");
-      if (langToggle) {
-        langToggle.addEventListener("click", () => {
-          applyLanguage(currentLang === "ar" ? "en" : "ar");
-        });
-      }
-
-      const menuBtn = document.getElementById("menuBtn");
-      const mobileMenu = document.getElementById("mobileMenu");
-      if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener("click", () => {
-          const isOpen = mobileMenu.classList.toggle("open");
-          menuBtn.setAttribute("aria-expanded", String(isOpen));
-        });
-
-        mobileMenu.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => {
-            mobileMenu.classList.remove("open");
-            menuBtn.setAttribute("aria-expanded", "false");
-          });
-        });
-      }
-
-      const header = document.getElementById("siteHeader");
-      if (header) {
-        window.addEventListener("scroll", () => {
-          header.classList.toggle("scrolled", window.scrollY > 12);
-        }, { passive: true });
-      }
-    });
-  </script>
-</body>
-</html>
+      
