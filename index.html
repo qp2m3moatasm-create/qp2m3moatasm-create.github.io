@@ -14,7 +14,6 @@
   />
 
   <style>
-    /* Thmanyah Sans — Body & UI (Uploaded .ttf files in repo root) */
     @font-face {
       font-family: "Thmanyah Sans";
       src: url("./thmanyahsans-Regular.ttf") format("truetype");
@@ -39,7 +38,6 @@
       font-display: swap;
     }
 
-    /* Thmanyah Serif Display — Major Arabic Headings */
     @font-face {
       font-family: "Thmanyah Serif Display";
       src: local("Thmanyah Sans"), url("./thmanyahsans-Black.ttf") format("truetype");
@@ -307,25 +305,45 @@
       align-items: center;
     }
 
-    .greeting-line {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--gold-accent);
-      margin-bottom: 10px;
-    }
-
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 16px;
       border-radius: var(--radius-pill);
       background-color: rgba(15, 61, 62, 0.06);
       border: 1px solid var(--border-gold);
       color: var(--green-deep);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       margin-bottom: 24px;
+    }
+
+    .eyebrow .greeting-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-accent);
+      flex-shrink: 0;
+    }
+
+    .eyebrow .greeting-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .eyebrow .greeting-time {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eyebrow .greeting-sep {
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .eyebrow-dot {
@@ -334,6 +352,7 @@
       border-radius: 50%;
       background-color: var(--gold-accent);
       box-shadow: 0 0 0 4px rgba(184, 154, 90, 0.2);
+      flex-shrink: 0;
     }
 
     .hero-title {
@@ -1037,10 +1056,12 @@
       <div class="container">
         <div class="hero-grid">
           <div class="reveal">
-            <p class="greeting-line" id="greetingText">صباح الخير</p>
-
-            <div class="eyebrow">
-              <span class="eyebrow-dot"></span>
+            <div class="eyebrow" aria-live="polite">
+              <span class="greeting-icon" id="greetingIcon" aria-hidden="true"></span>
+              <span id="greetingText">مساء الخير</span>
+              <span class="greeting-time" id="greetingTime"></span>
+              <span class="greeting-sep" aria-hidden="true">•</span>
+              <span class="eyebrow-dot" aria-hidden="true"></span>
               <span data-i18n="heroBadge">مصمم محتوى مرئي • الذكاء الاصطناعي</span>
             </div>
 
@@ -1313,6 +1334,10 @@
       }
     ];
 
+    const SUN_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>`;
+
+    const MOON_ICON_SVG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
     const TRANSLATIONS = {
       ar: {
         pageTitle: "معتصم العثمان | مصمم محتوى مرئي ومحرر فيديو",
@@ -1326,7 +1351,6 @@
         navContact: "التواصل",
 
         greetingMorning: "صباح الخير",
-        greetingAfternoon: "مساء الخير",
         greetingEvening: "مساء الخير",
 
         heroBadge: "مصمم محتوى مرئي • الذكاء الاصطناعي",
@@ -1391,7 +1415,6 @@
         navContact: "Contact",
 
         greetingMorning: "Good morning",
-        greetingAfternoon: "Good afternoon",
         greetingEvening: "Good evening",
 
         heroBadge: "Visual Content Designer • AI Specialist",
@@ -1459,18 +1482,24 @@
 
     let currentLang = "ar";
 
-    function updateGreeting(dict) {
+    function updateGreeting(lang = currentLang) {
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.ar;
       const greetingEl = document.getElementById("greetingText");
-      if (!greetingEl) return;
+      const iconEl = document.getElementById("greetingIcon");
+      const timeEl = document.getElementById("greetingTime");
+      if (!greetingEl || !iconEl || !timeEl) return;
 
-      const hour = new Date().getHours();
-      if (hour >= 5 && hour < 12) {
-        greetingEl.textContent = dict.greetingMorning;
-      } else if (hour >= 12 && hour < 18) {
-        greetingEl.textContent = dict.greetingAfternoon;
-      } else {
-        greetingEl.textContent = dict.greetingEvening;
-      }
+      const now = new Date();
+      const hour = now.getHours();
+      const isDay = hour >= 5 && hour < 18;
+
+      greetingEl.textContent = isDay ? dict.greetingMorning : dict.greetingEvening;
+      iconEl.innerHTML = isDay ? SUN_ICON_SVG : MOON_ICON_SVG;
+
+      timeEl.textContent = now.toLocaleTimeString(lang === "en" ? "en-US" : "ar-SY", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
     }
 
     function renderPortfolioSection(lang) {
@@ -1550,13 +1579,14 @@
         }
       });
 
-      updateGreeting(dict);
+      updateGreeting(currentLang);
       renderPortfolioSection(currentLang);
       renderSocialGrid(currentLang);
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       applyLanguage("ar");
+      setInterval(() => updateGreeting(currentLang), 60000);
 
       const langToggle = document.getElementById("langToggle");
       if (langToggle) {
