@@ -307,6 +307,13 @@
       align-items: center;
     }
 
+    .greeting-line {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold-accent);
+      margin-bottom: 10px;
+    }
+
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -1030,6 +1037,8 @@
       <div class="container">
         <div class="hero-grid">
           <div class="reveal">
+            <p class="greeting-line" id="greetingText">صباح الخير</p>
+
             <div class="eyebrow">
               <span class="eyebrow-dot"></span>
               <span data-i18n="heroBadge">مصمم محتوى مرئي • الذكاء الاصطناعي</span>
@@ -1316,6 +1325,10 @@
         navPortfolio: "الأعمال",
         navContact: "التواصل",
 
+        greetingMorning: "صباح الخير",
+        greetingAfternoon: "مساء الخير",
+        greetingEvening: "مساء الخير",
+
         heroBadge: "مصمم محتوى مرئي • الذكاء الاصطناعي",
         heroName: "معتصم العثمان",
         heroTagline: "مصمم محتوى مرئي ومحرر فيديو — متخصص في صناعة المحتوى المرئي والتعليق الصوتي بالذكاء الاصطناعي",
@@ -1376,6 +1389,10 @@
         navAbout: "About",
         navPortfolio: "Portfolio",
         navContact: "Contact",
+
+        greetingMorning: "Good morning",
+        greetingAfternoon: "Good afternoon",
+        greetingEvening: "Good evening",
 
         heroBadge: "Visual Content Designer • AI Specialist",
         heroName: "Moatasem Al-Othman",
@@ -1441,6 +1458,20 @@
     const ARROW_SVG = `<svg class="social-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
 
     let currentLang = "ar";
+
+    function updateGreeting(dict) {
+      const greetingEl = document.getElementById("greetingText");
+      if (!greetingEl) return;
+
+      const hour = new Date().getHours();
+      if (hour >= 5 && hour < 12) {
+        greetingEl.textContent = dict.greetingMorning;
+      } else if (hour >= 12 && hour < 18) {
+        greetingEl.textContent = dict.greetingAfternoon;
+      } else {
+        greetingEl.textContent = dict.greetingEvening;
+      }
+    }
 
     function renderPortfolioSection(lang) {
       const activeLang = lang === "en" ? "en" : "ar";
@@ -1519,6 +1550,7 @@
         }
       });
 
+      updateGreeting(dict);
       renderPortfolioSection(currentLang);
       renderSocialGrid(currentLang);
     }
